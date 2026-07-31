@@ -1,0 +1,3 @@
+using System.Net.Http.Json; using Elita.Web.Models;
+namespace Elita.Web.Services;
+public sealed class ChatApiService(HttpClient client,ILogger<ChatApiService> logger) { public async Task<ChatResponse> SendAsync(ChatRequest request,CancellationToken ct){logger.LogInformation("Chat request started.");using var response=await client.PostAsJsonAsync("chat",request,ct);response.EnsureSuccessStatusCode();var result=await response.Content.ReadFromJsonAsync<ChatResponse>(cancellationToken:ct)??throw new InvalidOperationException("Invalid AI response.");logger.LogInformation("Chat request completed.");return result;} }

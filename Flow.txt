@@ -1,0 +1,72 @@
+                        Angular / Postman
+                               │
+                               ▼
+                  Elita.AI.Orchestrator
+                               │
+        ┌──────────────────────┴─────────────────────┐
+        │                                            │
+        ▼                                            ▼
+Elita.Insurance.Mcp                     Elita.Document.Api
+        │                                            │
+        ▼                                            ▼
+ Policy API / Claim API                 Cosmos DB Vector Search
+        │
+        ▼
+ SQL Server
+
+I dont want microservices or strong auth but i need below concepts as well because i wnat to understand all the concepts
+Multiple AI Agents
+Vector Database
+RAG
+Cosmos DB
+ConversationMemory
+
+first start with small document, there mention the process and store these in vectordb.
+
+Example:
+    Two SQl Server DB
+        ElitaPolicyDB: One table Policy - columns are: PolicyId (PK), PolicyNumber, CustomerId(static), PlanId(static), DealerId(static), PolicyStatus, PolicyStartDate, PolicyEndDate, PurchaseDate, TotalPremium, CurrencyCode, PaymentStatus
+        ElitaClaimDB: ClaimId, ClaimNumber, PolicyId, ClaimType(Accident or Theft), ClaimStatus, ReportedBy, ReportedDate, IncidentDate, ClaimAmount, ApprovedAmount, Decision
+    Elita.policy.api will have endpoints like 
+        getallpolicies
+        getpolicybyid
+        updatepolicy
+        createpolicy
+        deletepolicy
+        cancelpolicy
+    Elita.claim.api will have endpoints like
+        getclaimsbypolicyid
+        getclaimsbypolicynumber
+        createclaim
+        updateclaim
+        deleteclaim
+        cancelclaim
+    Azure CosmosDB Emulator:
+        URI: https://localhost:8081
+        Primary CS:  AccountEndpoint=https://localhost:8081/;AccountKey=C2y6yDjf5/R+ob0N8A7Cgv30VRDJIWEHLM+4QDU5DE2nQ9nDuVTqobD4b8mGGyPMbIZnqyMsEcaGQy67XIw/Jw==
+        Database: Elita-KDB
+        Container: ai_documents
+
+        here all the knowledge, process and everything stored - create 2 process documents and crate an application to enbadd and store in cosmosdb and vectorserver to fetch the knowledge data.
+
+Provide me prompts as well.
+Example: user asks - list out all the policies, get policy where nubmer nubmer = EL90298
+                update policy status - in realtime there would be userbased, auth and all but here i wnat to see how each tools works , so no restriction, we can update any fileds.
+                create a claim -> it should ask policy nubmer -> once policy nubmer is entered, it should ask for claim details-> once user enters then then it should create claim
+                cancel claim
+        user might ask -> tell me the process about claim, how to claim and all
+
+
+
+
+
+                    AI Orchestrator
+
+                           │
+        ┌──────────────────┼──────────────────┐
+        ▼                  ▼                  ▼
+   Policy Agent      Claim Agent      Knowledge Agent
+        │                  │                  │
+        └──────────────MCP Client─────────────┘
+                           │
+                     MCP Servers

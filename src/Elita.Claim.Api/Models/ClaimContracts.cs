@@ -1,0 +1,4 @@
+namespace Elita.Claim.Api.Models;
+public sealed record CreateClaimRequest(int PolicyId,string ClaimType,string ClaimStatus,string ReportedBy,DateOnly ReportedDate,DateOnly IncidentDate,decimal ClaimAmount,decimal? ApprovedAmount,string? Decision);
+public sealed record UpdateClaimRequest(string? ClaimType,string? ClaimStatus,string? ReportedBy,DateOnly? ReportedDate,DateOnly? IncidentDate,decimal? ClaimAmount,decimal? ApprovedAmount,string? Decision);
+public sealed record ClaimQuery(int PageNumber=1,int PageSize=25); public sealed record ClaimResponse(int ClaimId,string ClaimNumber,int PolicyId,string ClaimType,string ClaimStatus,string ReportedBy,DateOnly ReportedDate,DateOnly IncidentDate,decimal ClaimAmount,decimal? ApprovedAmount,string? Decision); public sealed record PagedResult<T>(IReadOnlyCollection<T> Items,int PageNumber,int PageSize,int TotalCount);

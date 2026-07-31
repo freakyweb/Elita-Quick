@@ -1,0 +1,9 @@
+using Elita.Claim.Api.Models; using Elita.Claim.Api.Services; using Microsoft.AspNetCore.Mvc;
+namespace Elita.Claim.Api.Controllers;
+[ApiController][Route("api/claims")] public sealed class ClaimController(IClaimService claims):ControllerBase {
+ [HttpGet("policy/{policyId:int}")][ProducesResponseType(typeof(PagedResult<ClaimResponse>),200)] public async Task<ActionResult<PagedResult<ClaimResponse>>> GetClaimsByPolicyId(int policyId,[FromQuery]ClaimQuery query,CancellationToken ct)=>Ok(await claims.GetByPolicyIdAsync(policyId,query,ct));
+ [HttpGet("policy-number/{policyNumber}")][ProducesResponseType(typeof(PagedResult<ClaimResponse>),200)] public async Task<ActionResult<PagedResult<ClaimResponse>>> GetClaimsByPolicyNumber(string policyNumber,[FromQuery]ClaimQuery query,CancellationToken ct)=>Ok(await claims.GetByPolicyNumberAsync(policyNumber,query,ct));
+ [HttpPost][ProducesResponseType(typeof(ClaimResponse),201)] public async Task<ActionResult<ClaimResponse>> CreateClaim(CreateClaimRequest request,CancellationToken ct){var claim=await claims.CreateAsync(request,ct);return Created($"api/claims/{claim.ClaimId}",claim);}
+ [HttpPatch("{claimId:int}")][ProducesResponseType(typeof(ClaimResponse),200)][ProducesResponseType(404)] public async Task<ActionResult<ClaimResponse>> UpdateClaim(int claimId,UpdateClaimRequest request,CancellationToken ct)=>await claims.UpdateAsync(claimId,request,ct) is { } claim?Ok(claim):NotFound();
+ [HttpPost("{claimId:int}/cancel")][ProducesResponseType(204)][ProducesResponseType(404)] public async Task<IActionResult> CancelClaim(int claimId,CancellationToken ct)=>await claims.CancelAsync(claimId,ct)?NoContent():NotFound();
+ [HttpDelete("{claimId:int}")][ProducesResponseType(204)][ProducesResponseType(404)] public async Task<IActionResult> DeleteClaim(int claimId,CancellationToken ct)=>await claims.DeleteAsync(claimId,ct)?NoContent():NotFound(); }

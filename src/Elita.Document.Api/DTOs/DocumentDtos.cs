@@ -1,0 +1,2 @@
+namespace Elita.Document.Api.DTOs;
+public sealed record IndexDocumentRequest(string FileName,string Content,string? Category,string[]? Tags); public sealed record SearchRequest(string Query,int TopK=5,string? Category=null); public sealed record DocumentSummary(string Id,string FileName,string ContentType,string Category,DateTimeOffset UploadedOn,string Status); public sealed record SearchResult(string DocumentId,string DocumentName,int ChunkNumber,string Content,string Category,string[] Tags);

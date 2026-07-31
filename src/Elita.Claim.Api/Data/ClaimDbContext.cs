@@ -1,0 +1,4 @@
+using Microsoft.EntityFrameworkCore;
+using ClaimEntity = Elita.Claim.Api.Models.Claim;
+namespace Elita.Claim.Api.Data;
+public sealed class ClaimDbContext(DbContextOptions<ClaimDbContext> options):DbContext(options) { public DbSet<ClaimEntity> Claims=>Set<ClaimEntity>(); protected override void OnModelCreating(ModelBuilder b) { var x=b.Entity<ClaimEntity>(); x.ToTable("Claim"); x.HasKey(c=>c.ClaimId); x.HasIndex(c=>c.ClaimNumber).IsUnique(); x.HasIndex(c=>c.PolicyId); x.Property(c=>c.ClaimNumber).HasMaxLength(20).IsRequired(); x.Property(c=>c.ClaimType).HasMaxLength(20).IsRequired(); x.Property(c=>c.ClaimStatus).HasMaxLength(20).IsRequired(); x.Property(c=>c.ReportedBy).HasMaxLength(100).IsRequired(); x.Property(c=>c.Decision).HasMaxLength(50); x.Property(c=>c.ClaimAmount).HasPrecision(18,2); x.Property(c=>c.ApprovedAmount).HasPrecision(18,2); } }

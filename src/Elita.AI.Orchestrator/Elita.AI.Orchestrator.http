@@ -1,0 +1,6 @@
+@Elita.AI.Orchestrator_HostAddress = http://localhost:5278
+
+GET {{Elita.AI.Orchestrator_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

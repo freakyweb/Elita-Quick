@@ -1,0 +1,2 @@
+namespace Elita.Knowledge.Loader.Clients;
+public sealed class DocumentApiClient(HttpClient httpClient) { public async Task<HttpResponseMessage> UploadAsync(string path,CancellationToken ct){await using var stream=File.OpenRead(path);using var content=new MultipartFormDataContent();using var fileContent=new StreamContent(stream);fileContent.Headers.ContentType=new System.Net.Http.Headers.MediaTypeHeaderValue("application/octet-stream");content.Add(fileContent,"file",Path.GetFileName(path));return await httpClient.PostAsync("documents/upload",content,ct);} }

@@ -1,0 +1,2 @@
+namespace Elita.Claim.Api.Models;
+public sealed class Claim { public int ClaimId { get; set; } public string ClaimNumber { get; set; } = null!; public int PolicyId { get; set; } public string ClaimType { get; set; } = null!; public string ClaimStatus { get; set; } = null!; public string ReportedBy { get; set; } = null!; public DateOnly ReportedDate { get; set; } public DateOnly IncidentDate { get; set; } public decimal ClaimAmount { get; set; } public decimal? ApprovedAmount { get; set; } public string? Decision { get; set; } }
